@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Carit Network Monitor</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="dashboard.js" defer></script>
+    <script src="history.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">CN</div>
+            <div>
+                <strong>CARIT</strong>
+                <small>Network Monitor</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#overview">Übersicht</a>
+            <a href="#history">Historische Analyse</a>
+            <a href="#targets">Überwachungsziele</a>
+            <a href="#events">Diagnosehistorie</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Carit GmbH
+            <span id="version"></span>
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <div>
+                <h1>Netzwerkübersicht</h1>
+                <p id="location">Lade Konfiguration...</p>
+            </div>
+
+            <div class="live-status" id="live-status">
+                Verbinde...
+            </div>
+        </header>
+
+        <section id="overview">
+            <div class="diagnosis unknown"
+                 id="diagnosis"
+                 aria-live="polite">
+                <small>Aktuelle Netzwerkdiagnose</small>
+                <h2 id="diagnosis-code">
+                    Warte auf Messwerte
+                </h2>
+                <p id="diagnosis-description"></p>
+            </div>
+
+            <div class="metrics" id="metrics"></div>
+
+            <div class="quality card">
+                <h3>Netzwerkqualität</h3>
+                <p id="quality">Noch keine Messwerte.</p>
+            </div>
+        </section>
+
+        <section class="card" id="targets">
+            <h2>Überwachungsziele</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ziel</th>
+                            <th>Typ</th>
+                            <th>Adresse</th>
+                            <th>Status</th>
+                            <th>Antwortzeit</th>
+                            <th>Letzte Messung</th>
+                            <th>Ergebnis</th>
+                        </tr>
+                    </thead>
+                    <tbody id="targets-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="history">
+
+    <div class="history-heading">
+        <h2>Historische Netzwerkanalyse</h2>
+
+        <div class="history-controls">
+
+            <label>
+                Überwachungsziel
+                <select id="history-target"></select>
+            </label>
+
+            <label>
+                Zeitraum
+                <select id="history-period">
+                    <option value="1">Letzte Stunde</option>
+                    <option value="6">Letzte 6 Stunden</option>
+                    <option value="24">Letzte 24 Stunden</option>
+                    <option value="168">Letzte 7 Tage</option>
+                </select>
+            </label>
+
+            <button type="button" id="history-refresh">
+                Aktualisieren
+            </button>
+        </div>
+    </div>
+
+    <p id="history-status" aria-live="polite">
+        Historische Messwerte werden geladen...
+    </p>
+
+    <div class="metrics" id="history-metrics"></div>
+
+        <div class="history-chart">
+            <h3>Antwortzeitverlauf</h3>
+
+            <div id="latency-chart"></div>
+        </div>
+
+        <div class="history-chart">
+            <h3 id="loss-heading">Paketverlust / Fehlerquote</h3>
+
+            <div id="loss-chart"></div>
+        </div>
+
+        <div class="history-chart" id="jitter-section">
+            <h3>Jitter – RTT-Schwankungen</h3>
+
+            <div id="jitter-chart"></div>
+        </div>
+
+        <div class="history-chart">
+            <h3>Diagnoseereignisse im gewählten Zeitraum</h3>
+
+            <p>Standortweite Diagnosen, nicht nur für das ausgewählte Ziel.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Beginn</th>
+                            <th>Diagnose</th>
+                            <th>Beschreibung</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-events"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+        <section class="card" id="events">
+            <h2>Letzte Diagnoseereignisse</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Beginn</th>
+                            <th>Diagnose</th>
+                            <th>Beschreibung</th>
+                            <th>Dauer</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="events-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Aktualisiert alle 5 Sekunden ·
+            <span id="last-update">Noch nicht aktualisiert</span>
+        </footer>
+    </main>
+
+</body>
+</html>
